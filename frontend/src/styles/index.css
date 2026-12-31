@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens as RGB triplets so Tailwind opacity modifiers work. */
+:root,
+.dark {
+  --bg: 16 24 32;          /* #101820 */
+  --panel: 27 40 53;       /* #1B2835 */
+  --panel2: 36 52 68;
+  --line: 51 70 89;
+  --ink: 255 255 255;
+  --muted: 176 190 197;    /* #B0BEC5 */
+  --accent: 32 201 151;    /* #20C997 */
+  --safe: 0 200 83;        /* #00C853 */
+  --moderate: 255 214 0;   /* #FFD600 */
+  --caution: 255 145 0;    /* #FF9100 */
+  --danger: 255 23 68;     /* #FF1744 */
+  --info: 41 121 255;      /* #2979FF */
+  color-scheme: dark;
+}
+.light {
+  --bg: 242 245 248;
+  --panel: 255 255 255;
+  --panel2: 233 238 243;
+  --line: 208 216 224;
+  --ink: 16 24 32;
+  --muted: 84 98 112;
+  --accent: 14 158 116;
+  --safe: 0 150 62;
+  --moderate: 196 160 0;
+  --caution: 230 110 0;
+  --danger: 222 0 50;
+  --info: 25 100 230;
+  color-scheme: light;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: rgb(var(--accent) / 0.35); }
+
+@layer components {
+  .card { @apply bg-panel border border-line/60 rounded-2xl shadow-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+         disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70; }
+  .btn-primary { @apply btn bg-accent text-[#06231a] hover:brightness-110 active:brightness-95; }
+  .btn-ghost { @apply btn bg-panel2/70 text-ink hover:bg-panel2 border border-line/60; }
+  .btn-danger { @apply btn bg-danger text-white hover:brightness-110; }
+  .btn-info { @apply btn bg-info text-white hover:brightness-110; }
+  .input { @apply w-full rounded-xl bg-bg/60 border border-line px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70
+           focus:outline-none focus:ring-2 focus:ring-accent/60 focus:border-accent; }
+  .label { @apply block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5; }
+  .map-page { @apply absolute inset-x-0 top-0 bottom-[68px] lg:bottom-0; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide; }
+}
+
+/* MapLibre theming */
+.maplibregl-popup-content {
+  background: rgb(var(--panel)) !important; color: rgb(var(--ink)); border-radius: 14px !important;
+  border: 1px solid rgb(var(--line)); padding: 12px 14px !important; box-shadow: 0 10px 30px rgb(0 0 0 / .4);
+  font-family: Inter, system-ui, sans-serif; min-width: 200px;
+}
+.maplibregl-popup-tip { border-top-color: rgb(var(--panel)) !important; border-bottom-color: rgb(var(--panel)) !important; }
+.maplibregl-popup-close-button { color: rgb(var(--muted)); font-size: 18px; right: 6px; top: 4px; }
+.maplibregl-ctrl-group { background: rgb(var(--panel)) !important; border: 1px solid rgb(var(--line)); }
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(var(--icon-invert, 1)); }
+.light .maplibregl-ctrl-group button .maplibregl-ctrl-icon { --icon-invert: 0; }
+.maplibregl-ctrl-attrib { background: rgb(var(--panel) / 0.75) !important; color: rgb(var(--muted)); font-size: 10px; }
+.maplibregl-ctrl-attrib a { color: rgb(var(--muted)) !important; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 6px; }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }

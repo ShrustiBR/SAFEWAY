@@ -1,0 +1,9 @@
+{
+  "walking": {
+    "weights": {"activity": 0.30, "lighting": 0.22, "road": 0.12, "assistance": 0.12, "transit": 0.09, "cctv": 0.15},
+    "dark_gap_threshold_m": 150
+  },
+  "driving": {
+    "weights": {"activity": 0.15, "lighting": 0.20, "road": 0.30, "assistance": 0.20, "transit": 0.05, "cctv": 0.10}
+  }
+}
