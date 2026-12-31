@@ -66,8 +66,8 @@ class Settings:
     smtp_host = os.getenv("SMTP_HOST", "")
     smtp_port = int(os.getenv("SMTP_PORT", "587"))
     smtp_user = os.getenv("SMTP_USER", "")
-    smtp_password = os.getenv("SMTP_PASSWORD", "")
-    smtp_from = os.getenv("SMTP_FROM", "no-reply@safeway.local")
+    smtp_password = os.getenv("SMTP_PASSWORD", "").replace(" ", "")  # Gmail shows app passwords with spaces
+    smtp_from = os.getenv("SMTP_FROM") or os.getenv("SMTP_USER") or "no-reply@safeway.local"
 
     # Privacy
     location_retention_days = int(os.getenv("LOCATION_RETENTION_DAYS", "7"))
@@ -93,4 +93,7 @@ class Settings:
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    s = Settings()
+    if os.getenv("VERCEL") and s.database_url.startswith("sqlite"):
+        raise RuntimeError("Set DATABASE_URL in Vercel to your Neon connection string")
+    return s

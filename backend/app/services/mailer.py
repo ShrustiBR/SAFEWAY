@@ -22,5 +22,6 @@ def send_email(to: str, subject: str, body: str) -> bool:
                 s.login(settings.smtp_user, settings.smtp_password)
             s.send_message(msg)
         return True
-    except (smtplib.SMTPException, OSError):
+    except (smtplib.SMTPException, OSError) as e:
+        print(f"Email not sent: {type(e).__name__}: {e}", flush=True)  # visible in Vercel logs
         return False

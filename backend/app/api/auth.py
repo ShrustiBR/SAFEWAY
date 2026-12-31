@@ -70,6 +70,9 @@ def change_password(body: ChangePasswordIn, user: User = Depends(get_current_use
 
 @router.post("/forgot-password")
 def forgot_password(body: ForgotIn, db: Session = Depends(get_db)):
+    if not settings.email_enabled and settings.environment != "development":
+        # Checked before the lookup, so it does not reveal who is registered.
+        raise HTTPException(503, "Password reset email is not set up on this server yet.")
     user = db.scalar(select(User).where(User.email == body.email.lower()))
     generic = {"ok": True, "message": "If that email is registered, a reset link has been sent."}
     if not user:
