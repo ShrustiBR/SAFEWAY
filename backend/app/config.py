@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import re
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -10,8 +11,14 @@ try:
     from dotenv import load_dotenv
 
     load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
 except ImportError:  # python-dotenv is optional
     pass
+
+# Vercel servers run on UTC, but opening hours and displayed times are Indian local time.
+if os.getenv("VERCEL") and hasattr(time, "tzset"):
+    os.environ["TZ"] = "Asia/Kolkata"
+    time.tzset()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
